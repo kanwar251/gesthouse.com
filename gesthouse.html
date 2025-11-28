@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharparkargesthouse.com</title>
+<style>
+* {box-sizing: border-box; }
+<body> {
+    <margin: 0;
+    font-family: 'poppins',sans-serif;
+    background: linearGradient(to bottom :right,#e0f7fa, #ffffff )
+} 
+<h1,h2 { margin: 5px 0;}
+a { text-decoration: none; color:aquamarine; }
+a:hover { text-decoration: underline}
+
+button { cursor: pointer; boarder-radius: 5px:}
+
+header {
+    background: linear-gradient(90deg, #008b8b, #00bcd4);
+    color:white;
+    text-align: center;
+    padding:  25PX 10px;
+    font-size: 36px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0);
+}
+
+header small {
+    display: black;
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: 5px;
+}
+  .form-container {
+            max-width: 400px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .form-container:hover { transform: translateY(-5px); }
+
+        .form-container input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 14px;
+            background: #008b8b;
+            color: white;
+            border: none;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .form-container button:hover { background: #006666; }
+
+        /* ===== SEARCH BAR ===== */
+        .search-area {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin: 20px;
+            border-radius: 12px;
+        }
+        .search-area input {
+            width: 260px;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        .search-area button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #008b8b;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            margin-left: 10px;
+        }
+        .search-area button:hover { background: #006666; }
+
+        /* ===== GUEST HOUSE CARDS ===== */
+        #listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h2 {
+            margin: 0 0 5px 0;
+            color: #008b8b;
+        }
+        .card-content p { margin: 5px 0; }
+        .card-content button {
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #008b8b, #00bcd4);
+            color: white;
+            border: none;
+            margin-top: 10px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .card-content button:hover { background: #006666; }
+
+        /* ===== ADD NEW GUEST HOUSE ===== */
+        .add-area {
+            max-width: 400px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .add-area input { width: 95%; padding: 12px; margin: 10px 0; border-radius:6px; border:1px solid #ccc; }
+        .add-area button { width: 100%; padding:14px; background:#008b8b; color:white; border:none; margin-top:10px; transition: background 0.3s; }
+        .add-area button:hover { background:#006666; }
+   #loginSection, #registerSection, #mainSection { display:none; }
+    </style>
+
+    </head>
+
+    </head>
+
+<body>
+
+<header>
+    TharparkarGestHouse.com
+    <small>Tharparkar ke tamam hotels & guest houses aik jaga par</small>
+</header>
+
+<div id="loginSection" class="form-container">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p style="text-align:center; margin-top:10px;">
+        <a href="#" onclick="showRegister()">Register</a>
+    </p>
+</div>
+
+<div id="registerSection" class="form-container">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Username">
+    <input type="password" id="regPass" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <p style="text-align:center; margin-top:10px;">
+        <a href="#" onclick="showLogin()">Login</a>
+    </p>
+</div>
+
+<div od="mai Mection">
+    <div class="search-area">
+         <input type="text" id="searchInput" placeholder="Search by city or name">
+        <button onclick="searchRooms()">Search</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+<div id="listings"></div>
+<div class="add-area">
+        <h2>Add New Guest House</h2>
+        <input id="ghName" type="text" placeholder="Guest House Name">
+        <input id="ghCity" type="text" placeholder="City">
+        <input id="ghPrice" type="number" placeholder="Price Per Night">
+        <input id="ghImg" type="text" placeholder="Image URL">
+        <button onclick="addGuestHouse()">Add Guest House</button>
+    </div>
+</div>
+
+<body>
+     let users = JSON.parse(localStorage.getItem("users")) || [];
+    let currentUser = localStorage.getItem("currentUser") || "";
+     let data = JSON.parse(localStorage.getItem("guestHouses")) || [
+        { name:"Mithi Royal Guest House", city:"Mithi", price:1500, img:"https://i.ibb.co/4YhV9g4/room1.jpg" },
+        { name:"Islamkot Desert Lodge", city:"Islamkot", price:2000, img:"https://i.ibb.co/k81Yxwn/room2.jpg" },
+        { name:"Nagarparkar Hill View Inn", city:"Nagarparkar", price:1800, img:"https://i.ibb.co/XkbBrnT/room3.jpg" }
+    ];
+</script>
+
+ function showLogin(){ document.getElementById("loginSection").style.display="block"; document.getElementById("registerSection").style.display="none"; document.getElementById("mainSection").style.display="none"; }
+    function showRegister(){ document.getElementById("loginSection").style.display="none"; document.getElementById("registerSection").style.display="block"; document.getElementById("mainSection").style.display="none"; }
+    function showMain(){ document.getElementById("loginSection").style.display="none"; document.getElementById("registerSection").style.display="none"; document.getElementById("mainSection").style.display="block"; renderList(data); }
+
+ function register(){
+        let user=document.getElementById("regUser").value;
+        let pass=document.getElementById("regPass").value;
+        if(!user||!pass){ alert("Fill all fields!"); return;}
+        if(users.some(u=>u.username===user)){ alert("Username exists!"); return;}
+        users.push({username:user,password:pass});
+        localStorage.setItem("users",JSON.stringify(users));
+        alert("Registration successful!"); showLogin();
+    }
+     function login(){
+        let user=document.getElementById("loginUser").value;
+        let pass=document.getElementById("loginPass").value;
+        let found=users.find(u=>u.username===user && u.password===pass);
+        if(!found){ alert("Invalid credentials"); return;}
+        currentUser=user;
+        localStorage.setItem("currentUser",currentUser);
+        showMain();
+     }
+
+       function logout(){ currentUser=""; localStorage.removeItem("currentUser"); showLogin(); }
+
+         function renderList(list){
+        let box=document.getElementById("listings"); box.innerHTML="";
+        list.forEach(item=>{
+            box.innerHTML+=`<div class="card"><img src="${item.img}"><div class="card-content"><h2>${item.name}</h2><p>City: ${item.city}</p><p>Price: ${item.price} PKR / Night</p><button onclick="bookRoom('${item.name}')">Book Now</button></div></div>`;
+        });
+    }
+
+     function searchRooms(){
+        let text=document.getElementById("searchInput").value.toLowerCase();
+        let filtered=data.filter(item=>item.name.toLowerCase().includes(text) || item.city.toLowerCase().includes(text));
+        renderList(filtered);
+    }
+
+    function addGuestHouse(){
+        let name=document.getElementById("ghName").value;
+        let city=document.getElementById("ghCity").value;
+        let price=document.getElementById("ghPrice").value;
+        let img=document.getElementById("ghImg").value;
+        if(!name||!city||!price||!img){ alert("Fill all fields"); return; }
+        data.push({name,city,price,img});
+        localStorage.setItem("guestHouses",JSON.stringify(data));
+        alert("Guest House added!");
+        renderList(data);
+    }
+
+     function bookRoom(name){ alert("Room booked: "+name+"\nUser: "+currentUser); }
+      
+     if(currentUser){ showMain(); }else{ showLogin(); }
+     <!-- Booking Confirmation Modal + JS -->
+<div id="bookingModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+background: rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:white; padding:30px; border-radius:12px; text-align:center; max-width:400px; box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+    <h2>🎉 Congratulations!</h2>
+    <p>Your booking is done successfully.</p>
+    <button id="bookingDoneBtn" style="padding:12px 25px; background:#008b8b; color:white; border:none; border-radius:6px;">Done</button>
+  </div>
+</div>
+
+<script>
+  // Book Now function with modal
+  function bookRoom(name) {
+      alert("Booking confirmed for: " + name + "\nUser: " + currentUser);
+
+      // Show modal
+      document.getElementById("bookingModal").style.display = "flex";
+
+      // Done button click hides modal
+      document.getElementById("bookingDoneBtn").onclick = function() {
+          document.getElementById("bookingModal").style.display = "none";
+      };
+  }
+</script>
+
+     
+     </script>
+
+</body>
+</html>
